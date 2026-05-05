@@ -1,0 +1,13 @@
+services:
+  app:
+    image: ernesto05itsjr/crud-citas:latest
+    ports:
+      - "5002:5000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:admin1234@db/cetech
+    networks:
+      - red_swarm_e
+
+networks:
+  red_swarm_e:
+    external: true
