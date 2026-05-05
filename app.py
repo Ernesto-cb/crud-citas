@@ -106,7 +106,8 @@ def delete_quote(id):
     conn.close()
     return redirect(url_for('index'))
 
+init_db()
+
 if __name__ == '__main__':
-    # Crear tabla si no existe antes de arrancar la app
-    init_db()
-    app.run(debug=True)
+    # Esto solo se ejecuta en modo desarrollo local
+    app.run(debug=True, host='0.0.0.0', port=5000)
