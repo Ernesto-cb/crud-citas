@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1 class="title has-text-centered has-text-primary">Añadir Nueva Cita</h1>
+    <div class="columns is-centered">
+        <div class="column is-half">
+            <div class="box">
+                <form method="post">
+                    <div class="field">
+                        <label class="label">Cita</label>
+                        <div class="control">
+                            <textarea class="textarea is-primary" name="texto" placeholder="Escribe aquí la cita..." required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Autor</label>
+                        <div class="control">
+                            <input class="input is-primary" type="text" name="autor" placeholder="Autor de la cita" required>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Fecha</label>
+                        <div class="control">
+                            <input class="input" type="date" name="fecha">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Fuente (URL)</label>
+                        <div class="control">
+                            <input class="input" type="url" name="fuente" placeholder="https://ejemplo.com">
+                        </div>
+                    </div>
+
+                    <div class="field is-grouped">
+                        <div class="control">
+                            <button class="button is-primary">
+                                <span class="icon"><i class="fas fa-save"></i></span>
+                                <span>Guardar Cita</span>
+                            </button>
+                        </div>
+                        <div class="control">
+                            <a href="{{ url_for('index') }}" class="button is-light">Cancelar</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

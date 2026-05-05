@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1 class="title has-text-centered has-text-primary">📚 Colección de Citas</h1>
+    <div class="has-text-centered mb-5">
+        <a href="{{ url_for('add_form') }}" class="button is-primary is-large">
+            <span class="icon">
+                <i class="fas fa-plus"></i>
+            </span>
+            <span>Añadir Nueva Cita</span>
+        </a>
+    </div>
+
+    {% for cita in citas %}
+    <div class="box">
+        <article class="media">
+            <div class="media-content">
+                <div class="content">
+                    <p class="is-size-4">
+                        "{{ cita[1] }}"
+                    </p>
+                    <p class="is-size-5 has-text-weight-light">
+                        <strong>— {{ cita[2] }}</strong>
+                    </p>
+                    <small class="has-text-grey">
+                        {% if cita[3] %}Fecha: {{ cita[3].strftime('%d-%m-%Y') }} | {% endif %}
+                        {% if cita[4] %}Fuente: <a href="{{ cita[4] }}" target="_blank">{{ cita[4] }}</a>{% endif %}
+                    </small>
+                </div>
+                <nav class="level is-mobile">
+                    <div class="level-left">
+                        <a href="{{ url_for('edit_form', id=cita[0]) }}" class="level-item button is-info is-outlined">
+                            <span class="icon is-small"><i class="fas fa-edit"></i></span>
+                            <span>Editar</span>
+                        </a>
+                        <a href="{{ url_for('delete_quote', id=cita[0]) }}" class="level-item button is-danger is-outlined" onclick="return confirm('¿Estás seguro de que quieres eliminar esta cita?');">
+                            <span class="icon is-small"><i class="fas fa-trash"></i></span>
+                            <span>Eliminar</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </article>
+    </div>
+    {% else %}
+    <div class="notification is-warning has-text-centered">
+        <p class="is-size-5">Aún no hay citas en tu colección. ¡Añade la primera!</p>
+    </div>
+    {% endfor %}
+{% endblock %}
